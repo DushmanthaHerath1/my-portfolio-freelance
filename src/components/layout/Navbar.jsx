@@ -41,14 +41,18 @@ export function Navbar() {
         <Link
           to="/#top"
           onClick={closeMenu}
+          aria-label={SITE.name}
           className="inline-flex items-center gap-gutter-sm font-headline text-title-lg text-light-on-surface min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
         >
           <img
             src={SITE.logo}
-            alt={`${SITE.name} logo`}
+            alt=""
+            aria-hidden="true"
             className="w-8 h-8 shrink-0 object-contain"
           />
-          <span className="truncate tracking-tight">{SITE.name}</span>
+          <span className="hidden sm:inline truncate tracking-tight">
+            {SITE.name}
+          </span>
         </Link>
 
         {/* Desktop Nav */}

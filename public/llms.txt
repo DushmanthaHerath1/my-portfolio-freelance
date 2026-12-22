@@ -1,0 +1,27 @@
+# Dushmantha Herath
+
+> Software Engineering undergraduate and Full-Stack / AI Developer based in Colombo, Sri Lanka, building production web applications and deterministic AI systems with React 19, FastAPI, LangGraph, and PostgreSQL.
+
+## Overview
+- **Role:** Software Engineering Undergraduate & Full-Stack / AI Developer (Open to Software Engineering Internships)
+- **Location:** Colombo, Sri Lanka
+- **Portfolio:** https://dushmantha.vercel.app/
+- **GitHub:** https://github.com/DushmanthaHerath1
+- **LinkedIn:** https://www.linkedin.com/in/neo-dushmantha
+- **Email:** hmt.dushmantha@gmail.com
+- **Resume (PDF):** https://dushmantha.vercel.app/cv/Dushmantha_Herath.pdf
+
+## Technical Skills
+- **Languages:** Python, JavaScript (ES6+), SQL, HTML/CSS
+- **Frameworks & AI:** React 19 (Vite), FastAPI, Tailwind CSS, SQLAlchemy, LangChain, LangGraph
+- **Databases & Tools:** PostgreSQL, Git/GitHub
+
+## Education
+- **Bachelor of Software Engineering (Hons)** — Open University of Sri Lanka (2024 – Present). Coursework: Data Structures & Algorithms, OOP, DBMS, Web Development, Software Architecture.
+- **Bachelor of Arts (B.A.)** — University of Kelaniya (2022 – 2025). Second Class Upper division honours (GPA 3.31).
+- **Diploma in Information Technology** — University of Kelaniya (2025).
+
+## Selected Case Studies
+- [AI Support & Refund Agent](https://dushmantha.vercel.app/projects/ai-support-agent): Deterministic customer support pipeline built with LangGraph, FastAPI, React 19, PostgreSQL, and SQLAlchemy. Features stateful PostgreSQL checkpoints, human-in-the-loop supervisor approval interrupts streamed over Server-Sent Events (SSE), and Pydantic v2 validation tested across 200+ support and refund queries. Source: https://github.com/DushmanthaHerath1/support-ticket-agent
+- [Crumb & Crust](https://dushmantha.vercel.app/projects/crumb-and-crust): Full-stack artisan bakery ordering and kitchen operations platform built with FastAPI, React 19, Zustand, PostgreSQL, Alembic, and PayPal Orders v2 API. Features capacity-aware pickup slot scheduling, JWT-protected staff operations portal, and idempotent server-side payment capture. Source: https://github.com/DushmanthaHerath1/Crumb-and-Crust
+- [CV Engine](https://dushmantha.vercel.app/projects/cv-engine): Privacy-first, 100% client-side ATS resume builder built with React 19, React PDF, @dnd-kit, Tailwind CSS, and Zod. Features five ATS-tested modular templates, accessible drag-and-drop section reordering, zero server data retention, and commercial deployment generating over LKR 50,000 in revenue. Source: https://github.com/DushmanthaHerath1/CV-Creator

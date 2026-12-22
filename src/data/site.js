@@ -1,5 +1,7 @@
 export const SITE = {
   name: "Dushmantha Herath",
+  url: "https://dushmantha.vercel.app",
+  ogImage: "https://dushmantha.vercel.app/images/hero-emerald-backdrop.webp",
   logo: "/logo.webp",
   logoFooter: "/logo_black.webp",
   location: "Colombo, Sri Lanka",

@@ -12,7 +12,8 @@ export function HeroSection() {
     Boolean(HERO_DATA.backdropImage) && failedSrc !== HERO_DATA.backdropImage;
 
   return (
-    <section className="group relative overflow-hidden bg-linear-to-br from-light-primary via-light-primary-container to-light-primary text-light-on-primary py-section-sm md:py-section-lg min-h-136 lg:min-h-152 flex items-center">
+    <section className="group relative overflow-hidden bg-linear-to-br from-light-primary via-light-primary-container to-light-primary text-light-on-primary py-section-sm md:py-section-lg md:min-h-136 lg:min-h-152 flex items-center">
+      {/* Tablet & Desktop Full-Bleed Emerald Backdrop */}
       {showBackdrop && (
         <img
           src={HERO_DATA.backdropImage}
@@ -20,12 +21,12 @@ export function HeroSection() {
           loading="eager"
           fetchPriority="high"
           onError={() => setFailedSrc(HERO_DATA.backdropImage)}
-          className="absolute inset-0 w-full h-full object-cover object-top scale-105 group-hover:scale-100 transition-transform duration-700 ease-surface-enter will-change-transform pointer-events-none select-none"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover object-top scale-105 group-hover:scale-100 transition-transform duration-700 ease-surface-enter will-change-transform pointer-events-none select-none"
         />
       )}
 
       <div
-        className="absolute inset-0 bg-linear-to-br from-light-primary/80 via-light-primary/40 to-transparent lg:hidden pointer-events-none"
+        className="hidden md:block lg:hidden absolute inset-0 bg-linear-to-r from-light-primary/80 via-light-primary/40 to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
@@ -58,7 +59,7 @@ export function HeroSection() {
               {HERO_DATA.summary}
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-sm">
               <Button
                 variant="onDark"
                 size="md"

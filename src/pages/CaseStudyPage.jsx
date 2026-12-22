@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { SITE } from "../data/site";
+import { useDocumentMeta } from "../hooks/useDocumentMeta";
+import { useState, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code, Eye } from "lucide-react";
@@ -297,7 +299,41 @@ function CaseStudyContent({ project }) {
 export function CaseStudyPage() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
+  const projectJsonLd = useMemo(() => {
+    if (!project) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: project.title,
+      description: project.description,
+      applicationCategory: project.category,
+      operatingSystem: "Web",
+      url: `${SITE.url}/projects/${project.slug}`,
+      image: `${SITE.url}${project.coverImage}`,
+      codeRepository: project.githubUrl,
+      author: {
+        "@id": `${SITE.url}/#person`,
+      },
+      keywords: project.stack?.join(", "),
+    };
+  }, [project]);
 
+  useDocumentMeta(
+    project
+      ? {
+          title: `${project.title} — Case Study`,
+          description: project.description,
+          path: `/projects/${project.slug}`,
+          image: project.coverImage,
+          jsonLd: projectJsonLd,
+        }
+      : {
+          title: "Case Study Not Found",
+          description: "The requested project case study could not be found.",
+          path: `/projects/${slug || ""}`,
+          noIndex: true,
+        },
+  );
   if (!project) {
     return (
       <section className="py-section-lg">
