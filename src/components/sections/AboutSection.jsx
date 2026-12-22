@@ -17,7 +17,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           {/* Left Column: Portrait */}
           <Reveal className="lg:col-span-5 flex justify-center lg:justify-start">
-            <div className="w-full max-w-md aspect-square rounded-lg bg-light-surface-container border border-light-outline-variant overflow-hidden">
+            <div className="group w-full max-w-md aspect-square rounded-lg bg-light-surface-container border border-light-outline-variant overflow-hidden">
               {showPortrait && (
                 <img
                   src={ABOUT_DATA.portraitImage}
@@ -25,7 +25,7 @@ export function AboutSection() {
                   loading="lazy"
                   decoding="async"
                   onError={() => setFailedSrc(ABOUT_DATA.portraitImage)}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top scale-105 group-hover:scale-100 transition-transform duration-700 ease-surface-enter will-change-transform"
                 />
               )}
             </div>

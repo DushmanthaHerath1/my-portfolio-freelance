@@ -1,18 +1,41 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { SITE, NAV_LINKS } from "../../data/site";
 import { cn } from "../../utils/cn";
+import { MOTION } from "../../utils/motion";
 import { Button, Container } from "../ui";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { pathname } = useLocation();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+
+    if (mobileOpen || latest <= 80) {
+      setHidden(false);
+      return;
+    }
+
+    if (latest > previous && latest - previous > 4) {
+      setHidden(true);
+    } else if (latest < previous && previous - latest > 4) {
+      setHidden(false);
+    }
+  });
 
   const closeMenu = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
+    <motion.header
+      animate={{ y: hidden ? "-100%" : "0%" }}
+      transition={{ duration: 0.35, ease: MOTION.ease }}
+      className="sticky top-0 z-30 bg-light-surface/70 backdrop-blur-md border-b border-light-outline-variant"
+    >
       <Container className="py-gutter-md flex items-center justify-between gap-gutter-lg">
         {/* Brand */}
         <Link
@@ -115,6 +138,6 @@ export function Navbar() {
           </Container>
         </nav>
       )}
-    </header>
+    </motion.header>
   );
 }

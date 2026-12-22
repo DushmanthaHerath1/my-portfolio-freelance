@@ -11,8 +11,7 @@ import {
 } from "../ui";
 
 const INITIAL_FORM = { name: "", email: "", message: "" };
-const TURNSTILE_SITE_KEY =
-  import.meta.env.VITE_TURNSTILE_SITE_KEY || "0x4AAAAAADoxuFmfSl5IcxVo";
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 export function ContactSection() {
   const [form, setForm] = useState(INITIAL_FORM);
@@ -36,23 +35,36 @@ export function ContactSection() {
     let pollTimer = null;
 
     const mountWidget = () => {
-      if (cancelled || !turnstileRef.current || !window.turnstile) return false;
+      if (
+        cancelled ||
+        !TURNSTILE_SITE_KEY ||
+        !turnstileRef.current ||
+        !window.turnstile
+      ) {
+        return false;
+      }
       if (widgetIdRef.current !== null) return true;
 
-      widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: "light",
-        callback: (token) => {
-          setTurnstileToken(token);
-          setErrors((prev) => (prev.turnstile ? { ...prev, turnstile: "" } : prev));
-        },
-        "expired-callback": () => {
-          setTurnstileToken("");
-        },
-        "error-callback": () => {
-          setTurnstileToken("");
-        },
-      });
+      try {
+        widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "light",
+          callback: (token) => {
+            setTurnstileToken(token);
+            setErrors((prev) =>
+              prev.turnstile ? { ...prev, turnstile: "" } : prev,
+            );
+          },
+          "expired-callback": () => {
+            setTurnstileToken("");
+          },
+          "error-callback": () => {
+            setTurnstileToken("");
+          },
+        });
+      } catch {
+        return false;
+      }
       return true;
     };
 
@@ -158,6 +170,8 @@ export function ContactSection() {
   };
 
   const isSubmitting = status.type === "submitting";
+  const isVerificationConfigured = Boolean(TURNSTILE_SITE_KEY);
+  const isFormDisabled = isSubmitting || !isVerificationConfigured;
 
   return (
     <section
@@ -167,126 +181,136 @@ export function ContactSection() {
       <Container>
         <Reveal>
           <div className="rounded-xl bg-linear-to-br from-light-primary via-light-primary-container to-light-primary text-light-on-primary p-gutter-xl md:p-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start shadow-lg">
-          {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <SectionHeader
-              tone="dark"
-              eyebrow="Get in Touch"
-              title="Let's build something reliable together."
-              description="Have a project idea, engineering role, or collaboration in mind? Drop a message here or reach out directly via email, GitHub, or LinkedIn."
-            />
-
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-              <Button
-                variant="onDark"
-                size="md"
-                leftIcon={copied ? Check : Copy}
-                onClick={handleCopyEmail}
-              >
-                {copied ? "Email Copied" : "Copy Email"}
-              </Button>
-
-              <Button
-                variant="outlineOnDark"
-                size="md"
-                href={SITE.github}
-                rightIcon={ArrowUpRight}
-              >
-                GitHub
-              </Button>
-
-              <Button
-                variant="outlineOnDark"
-                size="md"
-                href={SITE.linkedin}
-                rightIcon={ArrowUpRight}
-              >
-                LinkedIn
-              </Button>
-            </div>
-          </div>
-
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-6">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="p-gutter-lg rounded-lg bg-light-surface-container-lowest text-light-on-surface flex flex-col gap-gutter-md shadow-xl"
-            >
-              <Input
-                label="Name"
-                name="name"
-                required
-                placeholder="Your name"
-                value={form.name}
-                onChange={handleChange("name")}
-                error={errors.name}
-                disabled={isSubmitting}
+            {/* Left Column */}
+            <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+              <SectionHeader
+                tone="dark"
+                eyebrow="Get in Touch"
+                title="Let's build something reliable together."
+                description="Have a project idea, engineering role, or collaboration in mind? Drop a message here or reach out directly via email, GitHub, or LinkedIn."
               />
 
-              <Input
-                label="Email"
-                name="email"
-                type="email"
-                required
-                placeholder="you@company.com"
-                value={form.email}
-                onChange={handleChange("email")}
-                error={errors.email}
-                disabled={isSubmitting}
-              />
-
-              <Textarea
-                label="Message"
-                name="message"
-                rows={3}
-                required
-                placeholder="Internship role, team, or project details..."
-                value={form.message}
-                onChange={handleChange("message")}
-                error={errors.message}
-                disabled={isSubmitting}
-              />
-
-              {/* Cloudflare Turnstile Widget */}
-              <div className="flex flex-col gap-gutter-xs">
-                <div ref={turnstileRef} />
-                {errors.turnstile && (
-                  <p
-                    role="alert"
-                    className="font-label text-label-sm text-light-error"
-                  >
-                    {errors.turnstile}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
                 <Button
-                  type="submit"
-                  variant="primary"
-                  size="sm"
-                  rightIcon={Send}
-                  disabled={isSubmitting}
+                  variant="onDark"
+                  size="md"
+                  leftIcon={copied ? Check : Copy}
+                  onClick={handleCopyEmail}
                 >
-                  {isSubmitting ? "Sending..." : "Send Message"}
+                  {copied ? "Email Copied" : "Copy Email"}
                 </Button>
 
-                {status.message && (
-                  <p
-                    role="status"
-                    className={
-                      status.type === "error"
-                        ? "font-label text-label-md text-light-error"
-                        : "font-label text-label-md text-light-primary"
-                    }
-                  >
-                    {status.message}
-                  </p>
-                )}
+                <Button
+                  variant="outlineOnDark"
+                  size="md"
+                  href={SITE.github}
+                  rightIcon={ArrowUpRight}
+                >
+                  GitHub
+                </Button>
+
+                <Button
+                  variant="outlineOnDark"
+                  size="md"
+                  href={SITE.linkedin}
+                  rightIcon={ArrowUpRight}
+                >
+                  LinkedIn
+                </Button>
               </div>
-            </form>
-          </div>
+            </div>
+
+            {/* Right Column: Contact Form */}
+            <div className="lg:col-span-6">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="p-gutter-lg rounded-lg bg-light-surface-container-lowest text-light-on-surface flex flex-col gap-gutter-md shadow-xl"
+              >
+                <Input
+                  label="Name"
+                  name="name"
+                  required
+                  placeholder="Your name"
+                  value={form.name}
+                  onChange={handleChange("name")}
+                  error={errors.name}
+                  disabled={isFormDisabled}
+                />
+
+                <Input
+                  label="Email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@company.com"
+                  value={form.email}
+                  onChange={handleChange("email")}
+                  error={errors.email}
+                  disabled={isFormDisabled}
+                />
+
+                <Textarea
+                  label="Message"
+                  name="message"
+                  rows={3}
+                  required
+                  placeholder="Internship role, team, or project details..."
+                  value={form.message}
+                  onChange={handleChange("message")}
+                  error={errors.message}
+                  disabled={isFormDisabled}
+                />
+
+                {/* Cloudflare Turnstile Widget (fail-closed if key is missing) */}
+                <div className="flex flex-col gap-gutter-xs">
+                  {isVerificationConfigured ? (
+                    <div ref={turnstileRef} />
+                  ) : (
+                    <p
+                      role="status"
+                      className="font-label text-label-sm text-light-on-surface-variant"
+                    >
+                      Contact verification is temporarily unavailable. Please use
+                      Copy Email to reach out directly.
+                    </p>
+                  )}
+                  {errors.turnstile && (
+                    <p
+                      role="alert"
+                      className="font-label text-label-sm text-light-error"
+                    >
+                      {errors.turnstile}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    rightIcon={Send}
+                    disabled={isFormDisabled}
+                  >
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                  </Button>
+
+                  {status.message && (
+                    <p
+                      role="status"
+                      className={
+                        status.type === "error"
+                          ? "font-label text-label-md text-light-error"
+                          : "font-label text-label-md text-light-primary"
+                      }
+                    >
+                      {status.message}
+                    </p>
+                  )}
+                </div>
+              </form>
+            </div>
           </div>
         </Reveal>
       </Container>
